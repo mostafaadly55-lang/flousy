@@ -246,6 +246,7 @@ function openSettings(){
   openSheet(`<h2>الإعدادات</h2>
   <h3>ميزانية الشهر</h3><p>حط رقم تقريبي بتحب متعدّهوش كل شهر، أو سيبه فاضي.</p>
   <div class="inl"><input id="sb" inputmode="decimal" placeholder="مثلاً ١٠٠٠٠" value="${S.budget?esc(S.budget):''}"><button class="btn" data-act="savebudget">حفظ</button></div>
+  <h3>تسجيل سريع</h3><div class="acts" style="margin-top:8px"><button class="btn ${S.quick?'':'g'}" style="flex:1" data-act="quick">${S.quick?'شغّال: خانة التسجيل بتفتح أول ما التطبيق يفتح':'افتح خانة التسجيل أول ما التطبيق يفتح'}</button></div>
   <h3>التصنيفات</h3><div id="cl">${catsList()}</div>
   <div class="inl" style="margin-top:10px"><input id="nc" maxlength="24" placeholder="تصنيف جديد، مثلاً: عربية"><button class="btn" data-act="addcat">ضيف</button></div>
   <h3>نسخة احتياطية</h3><p>البيانات محفوظة على موبايلك بس. خد نسخة كل فترة واحفظها في واتساب أو Drive.</p>
@@ -267,7 +268,7 @@ function importData(txt){
   if(Array.isArray(o.cats))o.cats.forEach(c=>{if(c&&typeof c.id==='string'&&typeof c.name==='string'&&!S.cats.some(x=>x.id===c.id))S.cats.push({id:c.id.slice(0,40),name:c.name.slice(0,24),color:okCol(c.color)})});
   const ids=new Set(S.expenses.map(e=>e.id));let n=0;
   o.expenses.forEach(e=>{if(!e||ids.has(e.id))return;const a=Number(e.amount);if(!(a>0)||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))return;S.expenses.push({id:String(e.id||uid()).slice(0,40),amount:a,cat:String(e.cat||'other').slice(0,40),note:String(e.note||'').slice(0,120),date:e.date,ts:Number(e.ts)||Date.now()});n++});
-  if(Number(o.budget)>0&&!S.budget)S.budget=Number(o.budget);
+  if(o.quick)S.quick=true;if(Number(o.budget)>0&&!S.budget)S.budget=Number(o.budget);
   save();closeSheet();render();toast('اتضاف '+money(n)+' مصروف');
 }
 document.addEventListener('click',ev=>{
@@ -291,6 +292,7 @@ document.addEventListener('click',ev=>{
   else if(a==='copy'){try{navigator.clipboard.writeText(exportJSON()).then(()=>toast('اتنسخت، الصقها في واتساب أو ملاحظة'),()=>{$('#pt').value=exportJSON();toast('انسخ النص من المربع تحت')})}catch(e){$('#pt').value=exportJSON();toast('انسخ النص من المربع تحت')}}
   else if(a==='dl')download('flousy-'+ymd(new Date())+'.json',exportJSON(),'application/json');
   else if(a==='csv'){const rows=[['التاريخ','التصنيف','المبلغ','ملاحظة']].concat(S.expenses.slice().sort((x,y)=>x.date.localeCompare(y.date)).map(e=>[e.date,cat(e.cat).name,e.amount,e.note||'']));download('flousy-'+ymd(new Date())+'.csv','﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv')}
+  else if(a==='quick'){S.quick=!S.quick;save();el.className='btn'+(S.quick?'':' g');el.textContent=S.quick?'شغّال: خانة التسجيل بتفتح أول ما التطبيق يفتح':'افتح خانة التسجيل أول ما التطبيق يفتح'}
   else if(a==='paste'){const t=$('#pt').value.trim();if(t)importData(t)}
   else if(a==='install'&&installEv){installEv.prompt();installEv=null}
   else if(a==='wipe'){if(Date.now()-wipeArm<5000){S.expenses=[];save();closeSheet();render();toast('اتمسح كل حاجة')}else{wipeArm=Date.now();el.textContent='متأكد؟ دوس تاني خلال ٥ ثواني'}}
@@ -300,7 +302,17 @@ document.addEventListener('submit',ev=>{ev.preventDefault();if(ev.target.id==='e
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeSheet()});
 $('#q').addEventListener('input',ev=>{q=ev.target.value;renderList(monthEx(cur))});
 addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();installEv=ev});
+function fromURL(){
+  let sp;try{sp=new URLSearchParams(location.search)}catch(e){return}
+  if(![...sp.keys()].length){if(S.quick)openForm();return}
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  const a=toNum(sp.get('a')||''),cn=(sp.get('c')||'').trim(),n=(sp.get('n')||'').trim().slice(0,120);
+  const c=cn?S.cats.find(x=>x.id===cn||x.name===cn):null;
+  if(sp.get('save')==='1'&&a>0){S.expenses.push({id:uid(),amount:Math.round(a*100)/100,cat:c?c.id:'other',note:n,date:ymd(new Date()),ts:Date.now()});save();cur=new Date();cur.setDate(1);render();toast('اتسجّل '+money(a)+' ج.م في '+cat(c?c.id:'other').name);return}
+  if(sp.has('add')||a>0){openForm();if(a>0)$('#fa').value=a;if(c){pickCat=c.id;$('#chips').innerHTML=chips()}if(n)$('#fn').value=n}
+}
 render();
+fromURL();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
