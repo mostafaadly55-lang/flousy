@@ -256,7 +256,7 @@ function openSettings(){
   <div class="acts" style="margin-top:8px"><button class="btn g" data-act="paste">استرجع من اللي اتلصق</button></div>
   ${standalone?'':`<h3>حطه على شاشة الموبايل</h3>${installEv?'<div class="acts" style="margin-top:8px"><button class="btn" data-act="install">ثبّت التطبيق</button></div>':''}<p><b>آيفون:</b> افتح الرابط في Safari، دوس زرار المشاركة (المربع اللي فيه سهم)، وبعدين «إضافة إلى الشاشة الرئيسية».</p><p><b>أندرويد:</b> افتح الرابط في Chrome، دوس ⋮ فوق، وبعدين «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</p>`}
   <h3>مسح كل حاجة</h3><div class="acts" style="margin-top:8px"><button class="btn d" style="flex:1" data-act="wipe">امسح كل المصروفات</button></div>
-  <div class="acts"><button class="btn g" data-act="close">قفل</button></div><p style="text-align:center;margin-top:14px">نسخة ٣</p>`);
+  <div class="acts"><button class="btn g" data-act="close">قفل</button></div><p style="text-align:center;margin-top:14px">نسخة ٤</p>`);
   $('#imp').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importData(r.result);r.readAsText(f)});
 }
 function catsList(){return S.cats.map(c=>`<div class="crow"><span class="dot" style="background:${okCol(c.color)}">${esc(c.name.charAt(0))}</span><span>${esc(c.name)}</span>${c.id==='other'?'':`<button class="x" data-delcat="${esc(c.id)}">شيل</button>`}</div>`).join('')}
