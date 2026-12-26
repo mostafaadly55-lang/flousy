@@ -12,9 +12,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231f7a5c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a2b20%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22nt%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23a6e8c1%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234fb987%22/%3E%3C/linearGradient%3E%0A%3CradialGradient%20id%3D%22cn%22%20cx%3D%22.35%22%20cy%3D%22.3%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff1b8%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23f2c14e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b9821c%22/%3E%3C/radialGradient%3E%0A%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bg%29%22/%3E%3Cg%20transform%3D%22rotate%28-14%20230%20220%29%22%3E%3Crect%20x%3D%2266%22%20y%3D%22128%22%20width%3D%22320%22%20height%3D%22180%22%20rx%3D%2222%22%20fill%3D%22url%28%23nt%29%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22150%22%20width%3D%22276%22%20height%3D%22136%22%20rx%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%231d6b4a%22%20stroke-width%3D%226%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%22226%22%20cy%3D%22218%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%231d6b4a%22%20stroke-width%3D%228%22%20opacity%3D%22.6%22/%3E%3C/g%3E%0A%3Ccircle%20cx%3D%22336%22%20cy%3D%22350%22%20r%3D%22108%22%20fill%3D%22%2306201a%22%20opacity%3D%22.35%22/%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22340%22%20r%3D%22108%22%20fill%3D%22url%28%23cn%29%22/%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22340%22%20r%3D%2284%22%20fill%3D%22none%22%20stroke%3D%22%239a6a12%22%20stroke-width%3D%227%22%20opacity%3D%22.55%22/%3E%0A%3Ctext%20x%3D%22330%22%20y%3D%22382%22%20text-anchor%3D%22middle%22%20font-family%3D%22DejaVu%20Sans%2C%20Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%22120%22%20fill%3D%22%237a5208%22%3E%C2%A3%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Readex Pro";font-weight:160 700;font-display:swap;src:url(fonts/readex-arabic.woff2) format("woff2");unicode-range:U+20,U+A0,U+60C,U+61B,U+61F,U+621-63A,U+640-656,U+660-671,U+6A1,U+6A4,U+6BA,U+2010,U+FD3E-FD3F}
+@font-face{font-family:"Readex Pro";font-weight:160 700;font-display:swap;src:url(fonts/readex-latin.woff2) format("woff2");unicode-range:U+21-7E,U+A1-FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC,U+2122,U+2212}
 /* VOICE: a calm personal money notebook, numbers first, no clutter
    IDEA: an Egyptian wallet: deep green banknote with a gold coin
    PICTURE: the month's total and budget meter fill the green header; the list sits under it
@@ -25,7 +26,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:120px}
 header{position:relative;overflow:hidden;color:#f2faf5;background:radial-gradient(120% 90% at 85% 0%,#1f7a5c 0%,#0f3d2e 55%,#0a2b20 100%);padding:calc(env(safe-area-inset-top) + 12px) 20px 24px;border-radius:0 0 28px 28px}
 header .wm{position:absolute;inset-inline-start:-60px;bottom:-70px;width:230px;height:230px;opacity:.07;pointer-events:none}
@@ -41,7 +42,7 @@ header .wm{position:absolute;inset-inline-start:-60px;bottom:-70px;width:230px;h
 .sub{text-align:center;color:#b9d7c8;font-size:14px;margin-top:8px;text-wrap:balance;position:relative}
 #budget{position:relative}
 .meter{margin-top:18px;background:rgba(255,255,255,.13);height:12px;border-radius:99px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .5s}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .25s}
 .meter.over i{background:#ff7b63}
 .mrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:14px;margin-top:8px;color:#d5eadf}
 .mrow span{white-space:nowrap}
@@ -58,6 +59,7 @@ input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-r
 .day{margin:18px 6px 6px;display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px}
 .day span:last-child{white-space:nowrap}
 .list{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.grp{content-visibility:auto}
 .item{display:flex;align-items:center;gap:12px;padding:12px 14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:start;min-height:64px}
 .item:last-child{border-bottom:0}
 .dot{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;font-weight:700;color:#fff;font-size:16px}
@@ -84,7 +86,7 @@ input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-r
 .fab svg{width:22px;height:22px}
 .ov{position:fixed;inset:0;background:rgba(4,14,10,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .ov.on{display:flex}
-.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);max-height:92vh;overflow:auto;animation:up .25s ease}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);max-height:92vh;overflow:auto;animation:up .14s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}.meter i{transition:none}}
 .sheet h2{margin:0 0 6px;font-size:21px}
@@ -159,6 +161,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2});
 const money=n=>nf.format(n);
+const fMonth=new Intl.DateTimeFormat('ar-EG',{month:'long',year:'numeric'}),fDay=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'});
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const mk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
@@ -175,11 +178,11 @@ if(!canSave)$('#warn').hidden=false;
 let cur=new Date();cur.setDate(1);
 let tab='list',q='',catF=null,editing=null,pickCat=null,lastDel=null,tt=null,wipeArm=0,installEv=null;
 const cat=id=>S.cats.find(c=>c.id===id)||{id,name:'تانية',color:'#4a5568'};
-const monthEx=d=>S.expenses.filter(e=>e.date.slice(0,7)===mk(d));
+const monthEx=d=>{const m=mk(d);return S.expenses.filter(e=>e.date.startsWith(m))};
 
 function render(){
   const ex=monthEx(cur),tot=sum(ex),now=new Date(),isCur=mk(now)===mk(cur);
-  $('#mlabel').textContent=new Intl.DateTimeFormat('ar-EG',{month:'long',year:'numeric'}).format(cur);
+  $('#mlabel').textContent=fMonth.format(cur);
   $('#total').innerHTML=esc(money(tot))+'<small>ج.م</small>';
   const dim=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate(),days=isCur?now.getDate():dim;
   let sub=ex.length?`${money(ex.length)} مصروف · متوسط ${money(Math.round(tot/days))} ج.م في اليوم`:'لسه مفيش مصروفات في الشهر ده';
@@ -198,7 +201,7 @@ function render(){
   $('#fc').innerHTML=catF?`<button class="fchip" data-act="clearf">${esc(cat(catF).name)} ✕</button>`:'';
   tab==='list'?renderList(ex):renderCats(ex,tot);
 }
-function dayLabel(s){const t=ymd(new Date()),y=new Date();y.setDate(y.getDate()-1);if(s===t)return 'النهارده';if(s===ymd(y))return 'امبارح';return new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(pd(s))}
+function dayLabel(s){const t=ymd(new Date()),y=new Date();y.setDate(y.getDate()-1);if(s===t)return 'النهارده';if(s===ymd(y))return 'امبارح';return fDay.format(pd(s))}
 function emptyHTML(t,s){return `<div class="empty"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="28" width="66" height="40" rx="7" fill="#a6e8c1" transform="rotate(-10 45 48)"/><circle cx="66" cy="62" r="22" fill="#f2c14e"/><circle cx="66" cy="62" r="16" fill="none" stroke="#9a6a12" stroke-width="2" opacity=".6"/></svg><b>${t}</b>${s}</div>`}
 function renderList(ex){
   if(!ex.length){$('#view').innerHTML=emptyHTML('مفيش مصروفات هنا','دوس على «مصروف جديد» تحت وسجّل أول حاجة صرفتها.');return}
@@ -207,7 +210,7 @@ function renderList(ex){
   it=it.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
   if(!it.length){$('#view').innerHTML='<div class="empty">مفيش نتايج.</div>';return}
   const g={};it.forEach(e=>(g[e.date]=g[e.date]||[]).push(e));
-  $('#view').innerHTML=Object.keys(g).map(d=>`<div class="day"><span>${esc(dayLabel(d))}</span><span>${esc(money(sum(g[d])))} ج.م</span></div><div class="list">${g[d].map(e=>{const c=cat(e.cat);return `<button class="item" data-id="${esc(e.id)}"><span class="dot" style="background:${okCol(c.color)}">${esc(c.name.charAt(0))}</span><span class="t"><b>${esc(c.name)}</b><span>${esc(e.note||'بدون ملاحظة')}</span></span><span class="amt">${esc(money(e.amount))}<small>ج.م</small></span></button>`}).join('')}</div>`).join('');
+  $('#view').innerHTML=Object.keys(g).map(d=>`<div class="grp" style="contain-intrinsic-size:auto ${g[d].length*65+48}px"><div class="day"><span>${esc(dayLabel(d))}</span><span>${esc(money(sum(g[d])))} ج.م</span></div><div class="list">${g[d].map(e=>{const c=cat(e.cat);return `<button class="item" data-id="${esc(e.id)}"><span class="dot" style="background:${okCol(c.color)}">${esc(c.name.charAt(0))}</span><span class="t"><b>${esc(c.name)}</b><span>${esc(e.note||'بدون ملاحظة')}</span></span><span class="amt">${esc(money(e.amount))}<small>ج.م</small></span></button>`}).join('')}</div></div>`).join('');
 }
 function renderCats(ex,tot){
   if(!ex.length){$('#view').innerHTML=emptyHTML('لسه مفيش تحليل','أول ما تسجل مصروفات هتلاقي هنا فلوسك راحت فين.');return}
@@ -229,7 +232,7 @@ function openForm(e){
   <label class="f" for="fd">التاريخ</label><input id="fd" type="date" value="${e?esc(e.date):ymd(new Date())}">
   <div class="err" id="er"></div>
   <div class="acts">${e?'<button type="button" class="btn d" data-act="del">مسح</button>':''}<button type="button" class="btn g" data-act="close">إلغاء</button><button class="btn" type="submit">${e?'حفظ التعديل':'سجّل'}</button></div></form>`);
-  if(!e)setTimeout(()=>$('#fa').focus(),60);
+  if(!e)$('#fa').focus({preventScroll:true});
 }
 function submitForm(){
   const a=toNum($('#fa').value),d=$('#fd').value,n=$('#fn').value.trim().slice(0,120);
@@ -256,7 +259,7 @@ function openSettings(){
   <div class="acts" style="margin-top:8px"><button class="btn g" data-act="paste">استرجع من اللي اتلصق</button></div>
   ${standalone?'':`<h3>حطه على شاشة الموبايل</h3>${installEv?'<div class="acts" style="margin-top:8px"><button class="btn" data-act="install">ثبّت التطبيق</button></div>':''}<p><b>آيفون:</b> افتح الرابط في Safari، دوس زرار المشاركة (المربع اللي فيه سهم)، وبعدين «إضافة إلى الشاشة الرئيسية».</p><p><b>أندرويد:</b> افتح الرابط في Chrome، دوس ⋮ فوق، وبعدين «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</p>`}
   <h3>مسح كل حاجة</h3><div class="acts" style="margin-top:8px"><button class="btn d" style="flex:1" data-act="wipe">امسح كل المصروفات</button></div>
-  <div class="acts"><button class="btn g" data-act="close">قفل</button></div><p style="text-align:center;margin-top:14px">نسخة ٤</p>`);
+  <div class="acts"><button class="btn g" data-act="close">قفل</button></div><p style="text-align:center;margin-top:14px">نسخة ٥</p>`);
   $('#imp').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importData(r.result);r.readAsText(f)});
 }
 function catsList(){return S.cats.map(c=>`<div class="crow"><span class="dot" style="background:${okCol(c.color)}">${esc(c.name.charAt(0))}</span><span>${esc(c.name)}</span>${c.id==='other'?'':`<button class="x" data-delcat="${esc(c.id)}">شيل</button>`}</div>`).join('')}
@@ -300,7 +303,7 @@ document.addEventListener('click',ev=>{
 $('#tbtn').addEventListener('click',()=>{if(lastDel){S.expenses.push(lastDel);lastDel=null;save();render();toast('رجع تاني')}});
 document.addEventListener('submit',ev=>{ev.preventDefault();if(ev.target.id==='ef')submitForm()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeSheet()});
-$('#q').addEventListener('input',ev=>{q=ev.target.value;renderList(monthEx(cur))});
+let qt=null;$('#q').addEventListener('input',ev=>{q=ev.target.value;clearTimeout(qt);qt=setTimeout(render,120)});
 addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();installEv=ev});
 function fromURL(){
   let sp;try{sp=new URLSearchParams(location.search)}catch(e){return}
@@ -313,7 +316,16 @@ function fromURL(){
 }
 render();
 fromURL();
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})}}catch(e){}
+// updates: never reload while the app is in use. A new version is applied when the app goes to the background.
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){
+  const sw=navigator.serviceWorker;let had=!!sw.controller,stale=false,last=Date.now();
+  sw.addEventListener('controllerchange',()=>{if(had)stale=true;had=true});
+  const start=()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden'){if(stale&&!$('#ov').classList.contains('on'))location.reload()}
+    else if(Date.now()-last>36e5){last=Date.now();r.update().catch(()=>{})}
+  })}).catch(()=>{});
+  document.readyState==='complete'?start():addEventListener('load',start);
+}}catch(e){}
 }
 </script>
 </body>
